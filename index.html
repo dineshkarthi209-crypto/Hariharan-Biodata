@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Verified Biodata - Hariharan</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            /* Royal Blue */
+            --secondary-color: #fbbf24;
+            /* Gold */
+            --accent-color: #f3f4f6;
+            /* Soft Gray */
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 215, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            color: white;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .navbar {
+            backdrop-filter: blur(15px);
+            background: rgba(0, 0, 0, 0.4) !important;
+            transition: all 0.3s ease;
+        }
+
+        .hero {
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 40%, rgba(251, 191, 36, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(30, 58, 138, 0.1) 0%, transparent 50%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .profile-img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid var(--secondary-color);
+            box-shadow: 0 0 40px rgba(251, 191, 36, 0.6);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        .verified-badge {
+            background: var(--secondary-color);
+            color: #1e3a8a;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(251, 191, 36, 0.2);
+            border-color: var(--secondary-color);
+        }
+
+        .section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+            color: var(--secondary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        .trust-badge {
+            background: var(--glass-bg);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--glass-border);
+        }
+
+        .trust-badge:hover {
+            background: rgba(251, 191, 36, 0.1);
+            transform: scale(1.05);
+        }
+
+        .progress-bar {
+            background: var(--secondary-color);
+            border-radius: 10px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(251, 191, 36, 0.1);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .shape-1 {
+            width: 100px;
+            height: 100px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .shape-3 {
+            width: 80px;
+            height: 80px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        .sticky-contact {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .sticky-contact {
+                display: block;
+            }
+
+            .profile-img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dark-mode-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1001;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dark-mode-toggle:hover {
+            background: rgba(251, 191, 36, 0.1);
+        }
+
+        body.dark-mode {
+            --bg-gradient: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #333333 100%);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dark-mode-toggle" onclick="toggleDarkMode()">
+        <i class="bi bi-moon-fill" id="theme-icon"></i>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" style="color: var(--secondary-color); font-weight: 700;">Elite Match</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">Journey</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#verification">Trust</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#health">Vitality</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#heritage">Roots</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#astro">Astro</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#beliefs">Beliefs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                   
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="hero">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="container">
+            <img src="WhatsApp Image 2026-02-19 at 6.11.12 PM.jpeg" alt="Profile Photo"
+                class="profile-img mb-4">
+            <h1 style="color: var(--secondary-color); font-size: 3rem;">Hariharan</h1><br>
+            <p class="lead mb-3">Business Analyst | Business Development | Elite Verified Profile</p>
+            <span class="verified-badge mb-4">
+                <i class="bi bi-shield-check"></i> Trust Shield Verified
+            </span>
+            <br>
+            
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About My Journey</h2>
+            <div class="glass-card fade-in">
+                <p class="mb-0" style="font-size: 1.1rem; line-height: 1.6;">
+                    I am a Business Development professional based in Coimbatore, balancing modern logic with
+                    traditional family values.
+                    I believe that a life partner is a co-author of a long-term legacy. I am looking for a partner to
+                    join me in a "Slow-Burn"
+                    partnership built on mutual respect, financial harmony, and emotional transparency.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="verification" class="section">
+        <div class="container">
+            <h2 class="section-title">Trust Shield Verification</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="trust-badge">
+                        <i class="bi bi-person-check-fill" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                        <h5 class="mt-3">ID Verified</h5>
+                        <p>Government Identity Confirmed</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="trust-badge">
+                        <i class="bi bi-mortarboard-fill" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                        <h5 class="mt-3">Education Verified</h5>
+                        <p>Academic Credentials Audited</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="trust-badge">
+                        <i class="bi bi-shield-check" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                        <h5 class="mt-3">Background Verified</h5>
+                        <p>Comprehensive Background Check</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="health" class="section">
+        <div class="container">
+            <h2 class="section-title">Vitality & Health Signature</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="trust-badge">
+                        <i class="bi bi-person-check-fill" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                        <div class="section-title mt-3 mb-4"><h5>Physical Attributes</h5></div><br>
+                        <ul class="list-unstyled">
+                            <li><strong>Height:</strong> 5'5" (165 cm)</li><br>
+                            <li><strong>Weight:</strong> 80 kg</li><br>
+                            <li><strong>BMI:</strong> 26.44</li><br>
+                            <li><strong>Blood Group:</strong> B+</li><br>
+                            <li><strong>Complexion:</strong> Fair</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="trust-badge">
+                        <i class="bi bi-shield-check" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                        <div class="section-title mt-3 mb-4"><h5>Lifestyle & Habits</h5></div><br>
+                        <ul class="list-unstyled">
+                            <div class="mb-3">
+                                <strong>Smoking:</strong> Never
+                                <div class="progress mt-2" style="height: 8px;">
+                                    <div class="progress-bar" style="width: 0%;"></div>
+                                </div>
+                            </div><br>
+                            <div class="mb-3">
+                                <strong>Drinking:</strong> Never
+                                <div class="progress mt-2" style="height: 8px;">
+                                    <div class="progress-bar" style="width: 0%;"></div>
+                                </div>
+                            </div><br>
+                            <div class="mb-3">
+                                <strong>Diet:</strong> Veg & Non-Veg
+                                <div class="progress mt-2" style="height: 8px;">
+                                    <div class="progress-bar" style="width: 70%;"></div>
+                                </div>
+                            </div>
+                                <p><strong>Genetic Transparency:</strong> No hereditary history of Diabetes, Hypertension, or
+                                    Cancer.</p>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>                  
+
+    <!--Heritage & Roots-->
+
+    <section id="heritage" class="section">
+            <div class="container">
+                <h2 class="section-title">Heritage & Roots</h2>
+                <div class="glass-card fade-in">
+                    <div class="row g-4">
+        
+                        <div class="col-md-6">
+                            <div class="trust-badge">
+                                <i class="bi bi-person-check-fill" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                                <div class="section-title mt-3 mb-4"><h5>Personal Details</h5></div><br>
+                                <ul class="list-unstyled">
+                                    <li><strong>Age/DOB:</strong> 34 Years | 18 May 1991</li><br>
+                                    <li><strong>Religion:</strong> Hindu</li><br>
+                                    <li><strong>Caste/Sub:</strong>Yadhava Konar</li><br>
+                                    <li><strong>Native:</strong> Coimbatore</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="trust-badge">
+                                <i class="bi bi-person-check-fill" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                                <div class="section-title mt-3 mb-4"><h5>Family Background</h5></div><br>
+                                <ul class="list-unstyled">
+                                    <li><strong>Mother:</strong> Home Maker</li><br>
+                                    <li><strong>Father:</strong> Lathe supervisor</li><br>
+                                    <li><strong>Siblings:</strong> No..</li><br>
+                                    <li><strong>Family Type:</strong> Middle Class</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <section id="astro" class="section">
+        <div class="container">
+            <h2 class="section-title">Astro Details</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="glass-card text-center fade-in">
+                        <i class="bi bi-star-fill" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                        <h5 class="mt-3">Star</h5>
+                        <p>Punar poosam</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="glass-card text-center fade-in">
+                        <i class="bi bi-moon-stars-fill" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                        <h5 class="mt-3">Rasi</h5>
+                        <p>Mithunam (Gemini)</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="glass-card text-center fade-in">
+                        <i class="bi bi-calendar-event" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                        <h5 class="mt-3">DOB</h5>
+                        <p>18 May 1991<br>5:55 AM</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="glass-card text-center fade-in">
+                        <i class="bi bi-rulers" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                        <h5 class="mt-3">Height</h5>
+                        <p>5'5" (165 cm)</p>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <section id="beliefs" class="section">
+        <div class="container">
+            <h2 class="section-title">Belief System & Practices</h2>
+            <div class="glass-card fade-in">
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <div class="trust-badge">
+                            <i class="bi bi-person-check-fill" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                            <div class="section-title mt-3 mb-4"><h5>Core Values</h5></div><br>
+                            <ul class="list-unstyled">
+                                <li><strong>Astrology:</strong> Not caring</li><br>
+                                <li><strong>Politics:</strong> Nope</li><br>
+                                <li><strong>Pure Science:</strong> Studying Deeply</li><br>
+                                <li><strong>Arts:</strong> Special @ Nothing</li>
+                            </ul>
+                        </div>
+                    </div> 
+
+                    <div class="col-md-6">
+                        <div class="trust-badge">
+                            <i class="bi bi-person-check-fill" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                            <div class="section-title mt-3 mb-4"><h5>Interests & Alignment</h5></div><br>
+                            <ul class="list-unstyled">
+                                <li><strong>Technology:</strong> Anything that fits into logic</li><br>
+                                <li><strong>Diplomo:</strong> Computer Science</li><br>
+                                <li><strong>God:</strong> Believing through Science</li><br>
+                                <li><strong>Languages:</strong> Tamil, English.</li>
+                            </ul>
+                        </div>
+                    </div>   
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section">
+        <div class="container">
+            <h2 class="section-title">Gallery</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="WhatsApp Image 2026-02-19 at 6.11.12 PM.jpeg"
+                            alt="Professional" class="img-fluid">
+                        <div class="gallery-overlay"
+                            onclick="openModal('WhatsApp Image 2026-02-19 at 6.11.12 PM.jpeg')">
+                            <i class="bi bi-zoom-in" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="hari2.jpeg" alt="Casual"
+                            class="img-fluid">
+                        <div class="gallery-overlay"
+                            onclick="openModal('hari2.jpeg')">
+                            <i class="bi bi-zoom-in" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="Hari 3.jpeg" alt="Travel"
+                            class="img-fluid">
+                        <div class="gallery-overlay"
+                            onclick="openModal('Hari 3.jpeg')">
+                            <i class="bi bi-zoom-in" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Contact & Connect</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="glass-card">
+                        <h4>Get In Touch</h4>
+                        <form>
+                            <div class="mb-3">
+                                <input type="text" class="form-control" placeholder="Your Name"
+                                    style="background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border); color: white;">
+                            </div>
+                            <div class="mb-3">
+                                <input type="email" class="form-control" placeholder="Your Email"
+                                    style="background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border); color: white;">
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control" rows="4" placeholder="Your Message"
+                                    style="background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border); color: white;"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-warning">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="glass-card text-center">
+                        <h4>Social Links</h4>
+                        <div class="d-flex justify-content-center gap-3 mt-4">
+                            <a href="https://www.linkedin.com/in/hari-haran-254513366?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="text-decoration-none">
+                                <i class="bi bi-linkedin" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                            </a>
+                            <a href="https://www.instagram.com/hari.haran.543?igsh=cjFnZDR1aWZiaDlp" class="text-decoration-none">
+                                <i class="bi bi-instagram" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                            </a>
+                            
+                        </div>
+                        <p class="mt-3">Connect with me on social platforms</p><br>
+                        <p>My Horoscope</p>
+                        <a href="hari jathagam.pdf"><button type="submit" class="btn btn-warning">Click here to Download</button></a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="sticky-contact">
+        <a href="#contact" class="btn btn-warning btn-lg shadow">
+            <i class="bi bi-chat-dots-fill"></i>
+        </a>
+    </div>
+
+    <footer class="text-center py-4" style="background: rgba(0,0,0,0.8);">
+        <p class="mb-0">&copy; 2026 Elite Verified Matrimonial Profile | Designed with Prestige</p>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal fade" id="galleryModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-body p-0">
+                    <img id="modalImage" src="" alt="Gallery Image" class="img-fluid w-100">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
